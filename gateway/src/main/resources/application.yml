@@ -1,0 +1,23 @@
+server:
+  port: 8080
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${AUTH_JWKS_URI:http://localhost:9000/oauth2/jwks}
+  cloud:
+    gateway:
+      routes:
+        - id: orders
+          uri: ${ORDERS_API_URL:http://localhost:8081}
+          predicates:
+            - Path=/api/orders/**
+          filters:
+            - RewritePath=/api/orders(?<rest>.*), /orders${rest}
+
+gateway:
+  rate-limit:
+    requests: 20
+    window-seconds: 60

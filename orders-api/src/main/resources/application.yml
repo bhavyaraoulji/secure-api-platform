@@ -1,0 +1,7 @@
+server:
+  port: 8081
+
+orders:
+  issuer: ${AUTH_ISSUER:http://localhost:9000}
+  jwk-set-uri: ${AUTH_JWKS_URI:http://localhost:9000/oauth2/jwks}
+  audience: orders-api

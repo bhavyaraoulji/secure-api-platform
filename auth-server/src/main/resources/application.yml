@@ -1,0 +1,5 @@
+server:
+  port: 9000
+
+auth:
+  issuer: ${AUTH_ISSUER:http://localhost:9000}
