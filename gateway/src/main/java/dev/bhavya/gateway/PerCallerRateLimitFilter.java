@@ -1,5 +1,6 @@
 package dev.bhavya.gateway;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
@@ -29,6 +30,7 @@ public class PerCallerRateLimitFilter implements GlobalFilter, Ordered {
     private final Clock clock;
     private final Map<String, Window> windows = new ConcurrentHashMap<>();
 
+    @Autowired
     public PerCallerRateLimitFilter(@Value("${gateway.rate-limit.requests:20}") int limit,
                                     @Value("${gateway.rate-limit.window-seconds:60}") long windowSeconds) {
         this(limit, windowSeconds, Clock.systemUTC());
